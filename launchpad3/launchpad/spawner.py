@@ -91,10 +91,14 @@ def build_command(window: Window, terminal: str) -> str:
     safe_title = window.title or window.cmd.split()[0]
 
     if t == "ghostty":
-        # Use --window-size for dimensions (supported), position handled by xdotool after launch
+        # --window-size takes columns x rows (not pixels).
+        # Approximate cell size: 8px wide, 16px tall.
+        # Position is handled by xdotool after launch.
+        cols = max(40, window.width  // 8)
+        rows = max(10, window.height // 16)
         return (
             f"ghostty "
-            f"--window-size={window.width}x{window.height} "
+            f"--window-size={cols}x{rows} "
             f"--title={safe_title!r} "
             f"-e {window.cmd}"
         )
