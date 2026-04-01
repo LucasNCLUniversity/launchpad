@@ -1,0 +1,81 @@
+# ~/.config/launchpad/config.toml
+# Launchpad — your customisable terminal window launcher.
+# Run 'launchpad' to spawn all windows. Run 'launchpad --layouts' to see layout options.
+
+[settings]
+terminal = "ghostty"   # ghostty | kitty | alacritty | wezterm | gnome-terminal
+layout   = "2x2"       # auto | 2x2 | 3x1 | 1x3 | 2x1 | 1x2 | 3x2 | custom
+
+# Optional: set manually if auto-detection fails
+# screen_width  = 1920
+# screen_height = 1080
+
+gap = 6   # pixel gap between windows
+
+# ── Windows ───────────────────────────────────────────────────────────────────
+# Define each window with a name and cmd.
+# The layout above handles all positioning automatically.
+#
+# For "custom" layout, add per-window: x, y, width, height (pixels or 0.0–1.0 as %)
+
+[[windows]]
+name = "system info"
+cmd  = "fastfetch"
+
+[[windows]]
+name = "audio visualiser"
+cmd  = "cava"
+
+[[windows]]
+name = "matrix"
+cmd  = "cmatrix"
+
+[[windows]]
+name = "updates"
+cmd  = "bash -c 'sudo pacman -Syu; echo; echo Press any key to close...; read -n1'"
+
+# ── More examples (uncomment to add) ─────────────────────────────────────────
+
+# [[windows]]
+# name = "system monitor"
+# cmd  = "btop"
+
+# [[windows]]
+# name = "file manager"
+# cmd  = "ranger"
+
+# [[windows]]
+# name = "git"
+# cmd  = "lazygit"
+
+# [[windows]]
+# name = "logs"
+# cmd  = "journalctl -f"
+
+# ── Custom layout example ─────────────────────────────────────────────────────
+# Set layout = "custom" above, then define x/y/width/height per window.
+# Values can be pixels (int) or percentages as decimals (0.0 to 1.0).
+#
+# [[windows]]
+# name   = "big left panel"
+# cmd    = "btop"
+# x      = 0.0     # 0% from left
+# y      = 0.0     # 0% from top
+# width  = 0.6     # 60% of screen width
+# height = 1.0     # full height
+#
+# [[windows]]
+# name   = "top right"
+# cmd    = "cava"
+# x      = 0.61
+# y      = 0.0
+# width  = 0.39
+# height = 0.5
+#
+# [[windows]]
+# name   = "bottom right"
+# cmd    = "fastfetch"
+# x      = 0.61
+# y      = 0.51
+# width  = 0.39
+# height = 0.49

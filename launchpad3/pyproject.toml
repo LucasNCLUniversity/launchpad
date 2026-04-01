@@ -1,0 +1,33 @@
+[build-system]
+requires      = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name        = "launchpad-tui"
+version     = "0.1.0"
+description = "Spawn a customisable grid of terminal windows with one command"
+readme      = "README.md"
+license     = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies    = []   # zero dependencies — pure Python + stdlib
+
+keywords = ["terminal", "launcher", "ghostty", "kitty", "alacritty", "linux", "tui"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Terminals",
+    "Topic :: Utilities",
+]
+
+[project.scripts]
+launchpad = "launchpad.app:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["launchpad"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"launchpad/default_config.toml" = "launchpad/default_config.toml"
